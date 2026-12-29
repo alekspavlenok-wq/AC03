@@ -52,10 +52,11 @@ val paperMavenPublicUrl = "https://repo.papermc.io/repository/maven-public/"
 subprojects {
     apply(plugin = "java-library")
     apply(plugin = "maven-publish")
+    apply(plugin = "io.papermc.paperweight.paper-checkstyle")
 
     extensions.configure<JavaPluginExtension> {
         toolchain {
-            languageVersion = JavaLanguageVersion.of(25)
+            languageVersion = JavaLanguageVersion.of(27)
         }
     }
 
@@ -65,6 +66,7 @@ subprojects {
     }
 
     dependencies {
+        "checkstyle"(project(":folia-checkstyle"))
         "testRuntimeOnly"("org.junit.platform:junit-platform-launcher")
     }
 
@@ -74,7 +76,7 @@ subprojects {
     }
     tasks.withType<JavaCompile>().configureEach  {
         options.encoding = Charsets.UTF_8.name()
-        options.release = 25
+        options.release = 27
         options.isFork = true
     }
     tasks.withType<Javadoc>().configureEach  {
